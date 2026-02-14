@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROMTLOR - Toko Telur Dinosaurus</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+    transition: 0.4s;
+}
+
+/* MODE PAGI */
+body.light {
+    background-color: #fdf6e3;
+    color: #000;
+    background-image: radial-gradient(circle, #e6d8b5 2px, transparent 2px);
+    background-size: 40px 40px;
+}
+
+/* MODE MALAM */
+body.dark {
+    background-color: #1a1a1a;
+    color: #fff;
+    background-image: radial-gradient(circle, #333 2px, transparent 2px);
+    background-size: 40px 40px;
+}
+
+/* HEADER */
+header {
+    padding: 30px;
+}
+
+.light header {
+    background: linear-gradient(to right, orange, darkorange);
+}
+
+.dark header {
+    background: linear-gradient(to right, #111, #333);
+}
+
+/* TOMBOL MODE */
+.toggle-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* TELUR */
+.egg {
+    font-size: 70px;
+    cursor: pointer;
+    animation: shake 2s infinite;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.dino {
+    font-size: 70px;
+    display: none;
+}
+
+/* PRODUK */
+.container {
+    padding: 20px;
+}
+
+.produk {
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px auto;
+    width: 90%;
+    max-width: 400px;
+    transition: 0.3s;
+}
+
+.light .produk {
+    background: white;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.dark .produk {
+    background: #2a2a2a;
+    box-shadow: 0 5px 10px rgba(255,255,255,0.05);
+}
+
+button {
+    background: green;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+footer {
+    padding: 15px;
+}
+
+.light footer {
+    background: orange;
+    color: white;
+}
+
+.dark footer {
+    background: #111;
+}
+</style>
+</head>
+
+<body class="light">
+
+<header>
+<div class="egg" onclick="retak()">🥚</div>
+<div class="dino" id="dino">🦖</div>
+<h1>PROMTLOR</h1>
+<p>Klik telur untuk pecahkan!</p>
+
+<button class="toggle-btn" onclick="toggleMode()">🌙 Mode Malam</button>
+</header>
+
+<div class="container">
+
+<div class="produk">
+<h2>Telur Ayam Negeri</h2>
+<p>Rp28.000 / kg</p>
+<button onclick="order('Telur Ayam Negeri')">Pesan</button>
+</div>
+
+<div class="produk">
+<h2>Telur Ayam Kampung</h2>
+<p>Rp45.000 / kg</p>
+<button onclick="order('Telur Ayam Kampung')">Pesan</button>
+</div>
+
+<div class="produk">
+<h2>Telur Bebek</h2>
+<p>Rp35.000 / kg</p>
+<button onclick="order('Telur Bebek')">Pesan</button>
+</div>
+
+<div class="produk">
+<h2>Telur Puyuh</h2>
+<p>Rp30.000 / pack</p>
+<button onclick="order('Telur Puyuh')">Pesan</button>
+</div>
+
+</div>
+
+<footer>
+<p>Hubungi Kami: 08XXXXXXXXXX</p>
+<p>© 2026 PROMTLOR</p>
+</footer>
+
+<script>
+function retak() {
+    document.querySelector('.egg').style.display = 'none';
+    document.getElementById('dino').style.display = 'block';
+}
+
+function toggleMode() {
+    const body = document.body;
+    const btn = document.querySelector('.toggle-btn');
+
+    if (body.classList.contains('light')) {
+        body.classList.remove('light');
+        body.classList.add('dark');
+        btn.textContent = "☀️ Mode Pagi";
+    } else {
+        body.classList.remove('dark');
+        body.classList.add('light');
+        btn.textContent = "🌙 Mode Malam";
+    }
+}
+
+function order(product) {
+    var phone = "6281234567890";
+    var message = "Halo PROMTLOR, saya ingin pesan " + product;
+    window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
